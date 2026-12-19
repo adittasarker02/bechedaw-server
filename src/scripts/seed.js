@@ -4,7 +4,9 @@ import { connectDB, col, closeDB } from "../config/db.js";
 
 const PASSWORD = process.env.SEED_PASSWORD || "Demo@1234";
 const daysAgo = (n) => new Date(Date.now() - n * 86400000);
-const img = (name) => `/products/${name}.svg`;
+// Set SEED_IMAGE_EXT=jpg to use your own photos from client/public/products/<name>.jpg
+const EXT = process.env.SEED_IMAGE_EXT || "svg";
+const img = (name) => `/products/${name}.${EXT}`;
 
 const categories = [
   ["Electronics", "Phones, laptops, cameras and audio", "electronics"],
@@ -103,7 +105,7 @@ async function run() {
   );
 
   const cats = categories.map(([name, description, slug]) => ({
-    _id: new ObjectId(), name, description, image: `/products/cat-${slug}.svg`, isActive: true, createdAt: daysAgo(150),
+    _id: new ObjectId(), name, description, image: `/products/cat-${slug}.${EXT}`, isActive: true, createdAt: daysAgo(150),
   }));
   await col("categories").insertMany(cats);
 
