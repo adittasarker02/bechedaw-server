@@ -2,7 +2,7 @@
 
 Express + MongoDB REST API for **Bechedaw.com - Community Buy & Sell Marketplace for Pre-Owned Goods**.
 
-- **Live API:** `https://bechedaw-server-4dl6.vercel.app/`
+- **Live API:** `https://bechedaw-client-livid.vercel.app/`
 - **Client repository:** see `https://github.com/adittasarker02/bechedaw-client`
 
 ## Purpose
