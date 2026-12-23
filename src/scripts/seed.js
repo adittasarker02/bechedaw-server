@@ -4,8 +4,8 @@ import { connectDB, col, closeDB } from "../config/db.js";
 
 const PASSWORD = process.env.SEED_PASSWORD || "Demo@1234";
 const daysAgo = (n) => new Date(Date.now() - n * 86400000);
-// Set SEED_IMAGE_EXT=jpg to use your own photos from client/public/products/<name>.jpg
-const EXT = process.env.SEED_IMAGE_EXT || "svg";
+// Product photos live in client/public/products/<slug>.jpg
+const EXT = process.env.SEED_IMAGE_EXT || "jpg";
 const img = (name) => `/products/${name}.${EXT}`;
 
 const categories = [
